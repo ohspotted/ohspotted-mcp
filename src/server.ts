@@ -60,8 +60,6 @@ export function createOhSpottedMcpServer(
       const values = Object.fromEntries(
         Object.entries(params).filter(([, v]) => v !== undefined),
       );
-      const wait = endpoint.params.find((p) => p.name === "wait");
-      if (wait && values["wait"] === undefined) values["wait"] = wait.default;
       const response = await dependencies.client.request(
         endpoint.methods[0]!,
         endpoint.path,
