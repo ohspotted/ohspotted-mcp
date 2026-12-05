@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "ohspotted-mcp",
   "display_name": "OhSpotted",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "OhSpotted LinkedIn change tracking API for Claude.",
   "long_description": "Follow public LinkedIn profiles, company pages and jobs, and read what changed on them as signals, checked once a day.\n\nLinkedIn® is a registered trademark of LinkedIn Corporation. OhSpotted is not affiliated with, endorsed or sponsored by LinkedIn.",
   "author": {

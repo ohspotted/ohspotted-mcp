@@ -3,7 +3,7 @@
   "name": "com.ohspotted/mcp",
   "title": "OhSpotted",
   "description": "Follow public LinkedIn profiles, company pages and jobs, and read what changed on them as signals,…",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "websiteUrl": "https://www.ohspotted.com",
   "repository": {
     "url": "https://github.com/ohspotted/ohspotted-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@ohspotted/mcp",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "environmentVariables": [
         {
           "name": "OHSPOTTED_API_KEY",
