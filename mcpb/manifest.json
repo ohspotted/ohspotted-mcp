@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "ohspotted-mcp",
+  "display_name": "OhSpotted",
+  "version": "0.1.0",
+  "description": "OhSpotted LinkedIn change tracking API for Claude.",
+  "long_description": "Follow public LinkedIn profiles, company pages and jobs, and read what changed on them as signals, checked once a day.\n\nLinkedIn® is a registered trademark of LinkedIn Corporation. OhSpotted is not affiliated with, endorsed or sponsored by LinkedIn.",
+  "author": {
+    "name": "OhSpotted",
+    "email": "contact@ohspotted.com",
+    "url": "https://www.ohspotted.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohspotted/ohspotted-mcp"
+  },
+  "homepage": "https://www.ohspotted.com",
+  "documentation": "https://github.com/ohspotted/ohspotted-mcp#readme",
+  "support": "mailto:contact@ohspotted.com",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/stdio.js"],
+      "env": {
+        "OHSPOTTED_API_KEY": "${user_config.OHSPOTTED_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "add_target",
+      "description": "Adds a LinkedIn profile, company page or job to the list. The first read happens shortly after, usually within minutes, and only takes the starting picture: signals are what changes after it, once a…"
+    },
+    {
+      "name": "get_target",
+      "description": "One target, with its latest signal."
+    },
+    {
+      "name": "get_usage",
+      "description": "The plan, the credits left, how many pages are followed and how many the plan allows, and the credits the active pages use in 30 days. Everything here uses the account's own list and credits, like th…"
+    },
+    {
+      "name": "get_signals",
+      "description": "The signals found on every page of the list since each was added, newest first: the same as The Tea in the app."
+    },
+    {
+      "name": "list_target_signals",
+      "description": "The signals found on one page since the account added it, newest first. A signal is a change between two daily reads: nothing is found between them, and a change made and undone between two reads is…"
+    },
+    {
+      "name": "list_targets",
+      "description": "The account's list, newest first, with each page's state and its latest signal. A target is a LinkedIn profile, company page or job followed by the account. Send url to find out whether one LinkedIn…"
+    },
+    {
+      "name": "mark_signals_seen",
+      "description": "Marks every signal found so far as seen, on every page of the list. No body is needed. For one page, send seen: true to PATCH /targets/{id}."
+    },
+    {
+      "name": "remove_target",
+      "description": "Takes the page off the list. Its signals are no longer shown to the account; nothing else changes for the people who follow it too."
+    },
+    {
+      "name": "update_target",
+      "description": "Send paused, muted and/or seen. A paused page isn't read and costs nothing; a muted page is still read and its signals are kept, but it isn't in the daily email. seen: true marks every signal found o…"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "mcp",
+    "ohspotted",
+    "linkedin",
+    "change-tracking",
+    "monitoring",
+    "signals"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "user_config": {
+    "OHSPOTTED_API_KEY": {
+      "type": "string",
+      "title": "OhSpotted API key",
+      "description": "Your API key from https://www.ohspotted.com/app.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
