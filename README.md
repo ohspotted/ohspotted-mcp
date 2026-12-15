@@ -1,5 +1,7 @@
 # OhSpotted MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ohspotted-ohspotted-mcp-3b43059a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ohspotted-ohspotted-mcp-3b43059a)
+
 [![ohspotted/ohspotted-mcp MCP server](https://glama.ai/mcp/servers/ohspotted/ohspotted-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ohspotted/ohspotted-mcp)
 
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [OhSpotted](https://www.ohspotted.com) LinkedIn change tracking API.
